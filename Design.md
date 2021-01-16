@@ -47,3 +47,23 @@ Finally, sales receipts are what we're trying to import - records of individual 
 # Program Flow
 To tie all of these concepts together, we can write some pseudocode to illustrate the program's high-level flow.
 
+```
+lirLines = readLIR(lirReportFilepath)
+orders = map[orderID]item[]
+
+for l in lirLines {
+    item = createItemFromLine(l)
+    append(orders[item.orderID], item)
+}
+
+for o in orders {
+    items = item[]
+    c = getOrCreateCustomerInQuickBooks(o)
+
+    for i in o.items {
+        append(items, getOrCreateItemInQuickBooks(i)
+    }
+
+    sr = createSalesReceiptInQuickBooksAndLinkCustomer(c, items)
+}
+```
