@@ -1,3 +1,8 @@
+# Historical Note
+This repository was originally intended to provide a full Arts People-to-QuickBooks data transfer solution.  However, it was discovered that QuickBooks' APIs are intended to be used via web applications, and their authentication system is designed as such.  There are ways to get around this limitation (such as by generating and capturing tokens for manual use), but such actions would prove too complicated to expect non-programmers to perform.
+
+While this repository has been consigned to a mere CSV parser, the original intent may one day be revived.  This document is left intact in case that time comes someday.
+
 # Summary
 The Arts People Reconciler will leverage the Arts People Line Item Reconciliation (LIR) report to export data, and the QuickBooks API for importing it.  Users will download the LIR report for a given date range from Arts People, then execute the tool from the command line like so:
 
